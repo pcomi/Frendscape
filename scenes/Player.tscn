@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ljgxta2diu10"]
+
+[node name="Player" type="Node2D" unique_id=108532140]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1708924532]
+
+[node name="PlayerCamera" type="Camera2D" parent="CharacterBody2D" unique_id=2103059307]
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dmqil2j8kq2qt"]
+
+[ext_resource type="Script" uid="uid://b62f8ay6gkftj" path="res://scripts/main_menu.gd" id="1_l72w3"]
+[ext_resource type="Texture2D" uid="uid://p6onlc7vqgle" path="res://sprites/menu/menu.png" id="2_826wr"]
+[ext_resource type="FontFile" uid="uid://cvnv8ubfsvx4a" path="res://fonts/PressStart2P-vaV7.ttf" id="3_ucygd"]
+[ext_resource type="Script" uid="uid://breahetg5pgnc" path="res://scripts/title.gd" id="4_mipys"]
+[ext_resource type="Script" uid="uid://vvwroah4qp17" path="res://scripts/horizontal_timer.gd" id="5_8a8k8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_encpk"]
+texture = ExtResource("2_826wr")
+modulate_color = Color(0.96024394, 0.96024394, 0.96024394, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0va45"]
+
+[node name="MainMenu" type="Control" unique_id=1741275022]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l72w3")
+
+[node name="Panel" type="Panel" parent="." unique_id=2146154427]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_encpk")
+
+[node name="Title" type="Label" parent="." unique_id=1159145645]
+layout_mode = 0
+offset_left = 331.0
+offset_top = 113.0
+offset_right = 811.0
+offset_bottom = 161.0
+theme_override_fonts/font = ExtResource("3_ucygd")
+theme_override_font_sizes/font_size = 48
+text = "Frendscape"
+script = ExtResource("4_mipys")
+
+[node name="HorizontalTimer" type="Timer" parent="Title" unique_id=2034980473]
+wait_time = 0.5
+autostart = true
+script = ExtResource("5_8a8k8")
+
+[node name="VerticalTimer" type="Timer" parent="Title" unique_id=522941571]
+wait_time = 0.7
+autostart = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=520697848]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = -81.75
+offset_right = 172.0
+offset_bottom = 81.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="button_play" type="Button" parent="VBoxContainer" unique_id=1926037298]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ucygd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0va45")
+text = "Play!"
+
+[node name="button_settings" type="Button" parent="VBoxContainer" unique_id=1125093127]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ucygd")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0va45")
+text = "Settings"
+
+[node name="button_quit" type="Button" parent="VBoxContainer" unique_id=1571716841]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ucygd")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0va45")
+text = "Quit :("
+
+[connection signal="timeout" from="Title/HorizontalTimer" to="Title" method="_on_horizontal_timer_timeout"]
+[connection signal="timeout" from="Title/VerticalTimer" to="Title" method="_on_vertical_timer_timeout"]
+[connection signal="pressed" from="VBoxContainer/button_quit" to="." method="_on_button_quit_pressed"]
