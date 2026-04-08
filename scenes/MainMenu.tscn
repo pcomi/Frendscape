@@ -88,4 +88,5 @@ text = "Quit :("
 
 [connection signal="timeout" from="Title/HorizontalTimer" to="Title" method="_on_horizontal_timer_timeout"]
 [connection signal="timeout" from="Title/VerticalTimer" to="Title" method="_on_vertical_timer_timeout"]
+[connection signal="pressed" from="VBoxContainer/button_play" to="." method="_on_button_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/button_quit" to="." method="_on_button_quit_pressed"]
